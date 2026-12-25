@@ -27,10 +27,10 @@ TOTAL = 5.6  # seconds of the one-time story
 BOOK = None
 
 
-def T(text, x, y, size, wght=600, wdth=100, tracking=0.0, anchor="start", fill=MOON, halo=None, cls=""):
+def T(text, x, y, size, wght=600, wdth=100, tracking=0.0, anchor="start", fill=MOON, halo=None, cls="", flush=False):
     attrs = f'fill="{fill}"' + (f' class="{cls}"' if cls else "")
     return BOOK.text(text, x, y, size, wght, wdth, tracking, anchor, attrs,
-                     halo=halo, halo_px=size * 0.2 if halo else 0)
+                     halo=halo, halo_px=size * 0.2 if halo else 0, flush=flush)
 
 
 def dots_paths(dots, color, width, boost=0.0):
@@ -216,11 +216,15 @@ def hero(variant):
     o.append("".join(out))
 
     # name and role: never animated, always there
+    # On the dark page the art has no panel, so the name sits flush with the
+    # README's text column; on a panel it keeps the panel's inset.
     nx, ny1, ny2, ns = L["name"]
-    o.append(T("Mohamed", nx - ns * 0.035, ny1, ns, 800, 125, -0.03, fill=MOON)[0])
-    o.append(T("Mostafa", nx - ns * 0.035, ny2, ns, 800, 125, -0.03, fill=MOON)[0])
     rxp, ryp, rs = L["role"]
-    o.append(T("DevOps Engineer at Velents AI", rxp, ryp, rs, 500, 110, -0.01, fill=MOON)[0])
+    if variant == "dark":
+        nx = rxp = 0
+    o.append(T("Mohamed", nx, ny1, ns, 800, 125, -0.03, fill=MOON, flush=True)[0])
+    o.append(T("Mostafa", nx, ny2, ns, 800, 125, -0.03, fill=MOON, flush=True)[0])
+    o.append(T("DevOps Engineer at Velents AI", rxp, ryp, rs, 500, 110, -0.01, fill=MOON, flush=True)[0])
 
     if panel:
         o.append("</g>")

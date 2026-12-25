@@ -17,7 +17,7 @@ BOOK = None
 
 
 def T(text, x, y, size, wght=600, wdth=100, tracking=0.0, anchor="start", fill=MOON):
-    return BOOK.text(text, x, y, size, wght, wdth, tracking, anchor, f'fill="{fill}"')
+    return BOOK.text(text, x, y, size, wght, wdth, tracking, anchor, f'fill="{fill}"', flush=anchor == "start")
 
 
 PATHS = [
@@ -74,29 +74,37 @@ def defs(W, H, rx):
             f'<clipPath id="pn"><rect width="{W}" height="{H}" rx="{rx}"/></clipPath></defs>')
 
 
-def paths_desktop():
+def paths_desktop(variant):
+    """dark: no panel, flush with the text column; light: a night panel."""
     global BOOK
     BOOK = GlyphBook()
-    W, H, rx = 1200, 600, 20
+    panel = variant == "light"
+    W, H, rx = 1200, (600 if panel else 548), 20
+    m = 64 if panel else 0
+    top0 = 0 if panel else -26
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="{ALT_PATHS}">',
-         f"<title>{ALT_PATHS}</title>", defs(W, H, rx),
-         f'<g clip-path="url(#pn)"><rect width="{W}" height="{H}" fill="{SPACE}"/>']
-    cols = [64, 336, 608, 880]
+         f"<title>{ALT_PATHS}</title>", defs(W, H, rx)]
+    if panel:
+        o.append(f'<g clip-path="url(#pn)"><rect width="{W}" height="{H}" fill="{SPACE}"/>')
+    step = (W - 2 * m) / 4 + (4 if panel else 6)
+    cols = [m + k * step for k in range(4)]
     for i, (title, note, stages) in enumerate(PATHS):
-        top = 0 if i == 0 else 300
-        o.append(T(title, 64, top + 76, 30, 650, 112, -0.01, fill=MOON)[0])
+        top = top0 + (0 if i == 0 else 300)
+        o.append(T(title, m, top + 76, 30, 650, 112, -0.01, fill=MOON)[0])
         y = top + 134
         dx = 14  # station sits just right of the column edge
-        o.append(f'<path d="M{cols[0] + dx} {y}H{cols[-1] + dx + 200}" stroke="{SODIUM}" stroke-opacity=".42" stroke-width="1.5" stroke-dasharray="3 5"/>')
+        o.append(f'<path d="M{cols[0] + dx:.0f} {y}H{min(W - m, cols[-1] + dx + 200):.0f}" stroke="{SODIUM}" stroke-opacity=".42" stroke-width="1.5" stroke-dasharray="3 5"/>')
         for k, (stage, tools) in enumerate(stages):
             x = cols[k]
             o.append(town(x + dx, y, 31 + i * 17 + k * 5, r=16, n=17, dot=3.1))
             o.append(T(stage, x, y + 58, 26, 600, 100, fill=MOON)[0])
             o.append(T(tools[0], x, y + 90, 21, 450, 100, fill=DUSK)[0])
-        o.append(T(note, 64, top + 266, 19, 450, 100, fill=DIM)[0])
+        o.append(T(note, m, top + 266, 19, 450, 100, fill=DIM)[0])
         if i == 0:
-            o.append(f'<path d="M64 {top + 300}H{W - 64}" stroke="{LAND}" stroke-width="1"/>')
-    o.append("</g></svg>")
+            o.append(f'<path d="M{m} {top + 300}H{W - m}" stroke="{LAND}" stroke-width="1"/>')
+    if panel:
+        o.append("</g>")
+    o.append("</svg>")
     svg = "".join(o)
     return svg.replace("<defs>", "<defs>" + BOOK.defs(), 1)
 
@@ -169,7 +177,8 @@ if __name__ == "__main__":
             fh.write(svg)
         print(name, round(len(svg.encode()) / 1024, 1), "KB")
 
-    save("paths.svg", paths_desktop())
+    save("paths-dark.svg", paths_desktop("dark"))
+    save("paths-light.svg", paths_desktop("light"))
     save("paths-mobile.svg", paths_mobile())
     for key, label, solid in CHIPS:
         svg, w = chip(label, solid)

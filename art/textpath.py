@@ -151,13 +151,19 @@ class GlyphBook:
             self.ids[key] = ident
         return self.ids[key]
 
-    def text(self, text, x, y, size, wght=600, wdth=100, tracking=0.0, anchor="start", attrs="", halo=None, halo_px=0):
+    def text(self, text, x, y, size, wght=600, wdth=100, tracking=0.0, anchor="start", attrs="", halo=None, halo_px=0,
+             flush=False):
+        """flush=True puts the first glyph's ink, not its advance box, at x."""
         font = _font(wght, wdth)
         buf = hb.Buffer()
         buf.add_str(text)
         buf.guess_segment_properties()
         hb.shape(font, buf, {"kern": True, "liga": True})
         s = size / UPEM
+        if flush and buf.glyph_infos:
+            ext = font.get_glyph_extents(buf.glyph_infos[0].codepoint)
+            if ext:
+                x -= ext.x_bearing * s
         uses = []
         xu = 0.0
         n = len(buf.glyph_infos)
