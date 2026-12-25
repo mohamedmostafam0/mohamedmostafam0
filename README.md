@@ -13,7 +13,7 @@ I care most about the layer everyone relies on and nobody sees: pipelines that a
 
 <p>
 🎓 Computer Engineering — dual degree, Ain Shams University × University of East London (graduated 2026)<br/>
-🛠️ Currently building <b><a href="https://chic-custard-994275.netlify.app">Coldbase Labs</a></b>, automated data pipelines for e-commerce brands<br/>
+🛠️ Currently building <b><a href="https://mohamedmostafa-dev.vercel.app">Coldbase Labs</a></b>, automated data pipelines for e-commerce brands<br/>
 <b>Open to roles in the UAE and Cairo</b>
 </p>
 
@@ -23,10 +23,10 @@ I care most about the layer everyone relies on and nobody sees: pipelines that a
 <a href="mailto:engmohamedmostafa.m@gmail.com">
   <img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" />
 </a>
-<a href="https://chic-custard-994275.netlify.app">
+<a href="https://mohamedmostafa-dev.vercel.app">
   <img src="https://img.shields.io/badge/Portfolio-0f172a?style=for-the-badge&logo=vercel&logoColor=white" />
 </a>
-<a href="https://chic-custard-994275.netlify.app/src/assets/Resume.pdf">
+<a href="https://mohamedmostafa-dev.vercel.app/src/assets/resume/Mohamed-Mostafa-Data-Engineer-Resume.pdf">
   <img src="https://img.shields.io/badge/Résumé-4A90D9?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" />
 </a>
 
