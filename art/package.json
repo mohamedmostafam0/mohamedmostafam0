@@ -1,0 +1,11 @@
+{
+  "name": "profile-readme-art",
+  "private": true,
+  "type": "module",
+  "description": "Land grids for the README globe (Natural Earth via world-atlas).",
+  "dependencies": {
+    "d3-geo": "^3.1.1",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
+  }
+}
