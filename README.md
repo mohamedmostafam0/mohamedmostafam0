@@ -22,10 +22,9 @@ Based in Cairo and Dubai. Open to UAE and remote roles.
 
 ## At Velents AI, since August 2026
 
-1. **Month one.** Rightsizing cut monthly cloud spend 36%, from $33K to $21K.
-2. **Migration.** I led 100+ services from AWS to Azure, with minimal downtime.
-3. **Riyadh.** The same charts, with per-cloud values, stood up an in-Kingdom deployment on Alibaba Cloud.
-4. **Today.** 3 Kubernetes clusters on 2 clouds, Azure prod and test plus Alibaba Cloud in Riyadh, run from one Git repo with ArgoCD.
+1. **Migration.** I led 100+ services from AWS to Azure, with minimal downtime.
+2. **Riyadh.** The same charts, with per-cloud values, stood up an in-Kingdom deployment on Alibaba Cloud.
+3. **Today.** 3 Kubernetes clusters on 2 clouds, Azure prod and test plus Alibaba Cloud in Riyadh, run from one Git repo with ArgoCD. Monthly cloud spend is down 55%, from $33K to $15K a month.
 
 Along the way I also took on:
 
