@@ -57,7 +57,7 @@ def town(x, y, seed, r=15, n=16, dot=3.0, last=False):
             pts.append((px, py, 1 - d / r))
     core = [p for p in pts if p[2] > 0.6]
     rest = [p for p in pts if p[2] <= 0.6]
-    g = [f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r * 2.6:.0f}" fill="url(#glow)"/>']
+    g = [f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r * 1.9:.0f}" fill="url(#glow)"/>']
     for op, group in ((0.55, [p for p in rest if p[2] < 0.3]), (0.85, [p for p in rest if p[2] >= 0.3])):
         if group:
             g.append(f'<path stroke="{SODIUM}" stroke-opacity="{op}" stroke-width="{dot}" stroke-linecap="round" d="'
@@ -92,7 +92,7 @@ def paths_desktop(variant):
         top = top0 + (0 if i == 0 else 300)
         o.append(T(title, m, top + 76, 30, 650, 112, -0.01, fill=MOON)[0])
         y = top + 134
-        dx = 14  # station sits just right of the column edge
+        dx = 16  # station sits just right of the column edge; its glow stays inside the art
         o.append(f'<path d="M{cols[0] + dx:.0f} {y}H{min(W - m, cols[-1] + dx + 200):.0f}" stroke="{SODIUM}" stroke-opacity=".42" stroke-width="1.5" stroke-dasharray="3 5"/>')
         for k, (stage, tools) in enumerate(stages):
             x = cols[k]
