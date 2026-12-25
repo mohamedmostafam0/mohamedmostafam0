@@ -1,12 +1,14 @@
+<p>
 <picture>
   <source media="(max-width: 600px)" srcset="assets/hero-mobile.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
   <img src="assets/hero-light.svg" width="100%" alt="Mohamed Mostafa, DevOps Engineer at Velents AI. Earth's night side seen from orbit, lit where the work is: Frankfurt, where the platform ran on AWS; a dashed arc carrying 100+ services to Azure in Sweden, home of the prod and test clusters; and Riyadh, the in-Kingdom deployment on Alibaba Cloud. White pips mark Cairo and Dubai.">
 </picture>
+</p>
 
 I build and run the platforms products ship on. At **Velents AI** that means Kubernetes, ArgoCD GitOps and Terraform across Azure and Alibaba Cloud, the real-time voice stack under an AI calling product, and an in-Kingdom deployment for Saudi data residency.
 
-I came to it through data engineering and still build there: lakehouses, streaming pipelines, batch ETL, and Coldbase Labs, the data engineering studio I founded for e-commerce brands.
+I came to it through data engineering and still build there: lakehouses, streaming pipelines, and Coldbase Labs, the data engineering studio I founded for e-commerce brands.
 
 Based in Cairo and Dubai. Open to UAE and remote roles.
 
@@ -20,23 +22,25 @@ Based in Cairo and Dubai. Open to UAE and remote roles.
 
 ## At Velents AI, since August 2026
 
-1. **Month one.** Rightsizing cut monthly cloud spend 36%, from $33K to $21K, and OpenCost now tracks cost per workload.
-2. **Migration.** I led 100+ services from AWS to Azure in Sweden, with minimal downtime.
-3. **Riyadh.** The same Helm charts with per-cloud values became a reusable deployment stamp, and it stood up an in-Kingdom deployment on Alibaba Cloud.
-4. **Today.** 3 Kubernetes clusters on 2 clouds, Azure prod and test plus Alibaba Cloud in Riyadh, all reconciled from one Git repo by ArgoCD.
+1. **Month one.** Rightsizing cut monthly cloud spend 36%, from $33K to $21K.
+2. **Migration.** I led 100+ services from AWS to Azure, with minimal downtime.
+3. **Riyadh.** The same charts, with per-cloud values, stood up an in-Kingdom deployment on Alibaba Cloud.
+4. **Today.** 3 Kubernetes clusters on 2 clouds, Azure prod and test plus Alibaba Cloud in Riyadh, run from one Git repo with ArgoCD.
 
-Day to day I also run:
+Along the way I also took on:
 
-- **Voice:** real-time voice infrastructure on Kubernetes, with Asterisk, self-hosted LiveKit and TURN, SIP trunks and site-to-site IPsec VPNs.
-- **Delivery:** CI/CD behind vulnerability-scan gates, OIDC promotions that check digest and provenance, Key Vault secrets, and Entra ID workload identity and SSO.
-- **Observability:** the LGTM stack and ELK, with 129 alert rules and DR runbooks.
+- **Voice:** Asterisk, self-hosted LiveKit and TURN, SIP trunks and site-to-site IPsec VPNs, all on Kubernetes.
+- **Delivery:** scan gates, OIDC promotions with digest and provenance checks, Key Vault secrets, Entra ID workload identity.
+- **Observability and cost:** LGTM and ELK with 129 alert rules, OpenCost per workload, DR runbooks.
 
 ## What I work with
 
+<p>
 <picture>
   <source media="(max-width: 600px)" srcset="assets/paths-mobile.svg">
   <img src="assets/paths.svg" width="100%" alt="Two paths I work on. How a change reaches production: build with Jenkins and GitHub Actions, verify with image scans and provenance, deliver with ArgoCD and Helm, run on AKS and ACK with Terraform, observed end to end with the LGTM stack and ELK. The data path, end to end: ingest with Kafka and Debezium CDC, process with Spark and dbt, store in Iceberg and BigQuery, serve with Trino and ClickHouse, orchestrated with Airflow and observed with Prometheus, Grafana and ELK.">
 </picture>
+</p>
 
 **Languages:** Python, SQL, Bash, Go, Java, C++, TypeScript<br>
 **Cloud and platform:** Kubernetes, ArgoCD, Terraform, Helm, Azure, AWS, Alibaba Cloud, GCP, Docker, Jenkins, GitHub Actions, Linux<br>
@@ -46,28 +50,22 @@ Day to day I also run:
 ## Systems I've built end to end
 
 **[Modern Data Lakehouse Platform](https://github.com/mohamedmostafam0/Analytics-Data-Platform-with-a-Modern-Lakehouse-Architecture)**<br>
-Bronze, Silver and Gold Iceberg tables built with Spark from Kafka and Debezium CDC, with ACID guarantees, schema evolution and time travel. Trino and Superset query the history, while a live path streams the CDC topic straight into ClickHouse.<br>
-<sub>Spark, Iceberg, Kafka, Airflow, Trino, ClickHouse, MinIO</sub>
+Spark builds Bronze, Silver and Gold Iceberg tables from Kafka and Debezium CDC for Trino and Superset, while a live path streams the same CDC topic into ClickHouse.
 
 **[End-to-End Streaming Pipeline](https://github.com/mohamedmostafam0/End-to-end-DE-pipeline)**<br>
-An Airflow DAG publishes records from a public API to Kafka, and Spark Structured Streaming applies an explicit schema and writes them into Cassandra. Kafka is the seam, so either side can stop, restart or scale on its own.<br>
-<sub>Kafka, Spark, Airflow, Cassandra, Docker</sub>
+Airflow publishes records from a public API to Kafka, and Spark Structured Streaming writes them into Cassandra against an explicit schema.
 
 **[Distributed Web Crawling System on GCP](https://github.com/mohamedmostafam0/Distributed-Web-Crawling-and-Indexing-System-GCP)**<br>
-A master splits crawl jobs into Pub/Sub tasks, crawler VMs fetch pages into Cloud Storage, and indexers load them into Elasticsearch. Crawlers autoscale to 8 VMs, and Terraform provisions the stack with Cloud Monitoring alerts.<br>
-<sub>GCP, Python, Terraform, Docker, Elasticsearch</sub>
+Pub/Sub hands crawl tasks to up to 8 autoscaling crawler VMs, and indexers load the pages into Elasticsearch, all provisioned with Terraform.
 
 **[Serverless Image Processing on AWS](https://github.com/mohamedmostafam0/Serverless-Image-Processing-with-S3-and-Lambda)**<br>
-Browsers upload straight to S3 through pre-signed URLs, and an S3 event triggers a Lambda that resizes the image and records it in DynamoDB. All of it is defined in AWS CDK.<br>
-<sub>AWS Lambda, S3, API Gateway, DynamoDB, CDK</sub>
+Pre-signed S3 uploads trigger a Lambda that resizes each image and records it in DynamoDB, defined end to end in AWS CDK.
 
 **[Batch ETL for Retail Analytics](https://github.com/mohamedmostafam0/Retail-Analytics-ETL)**<br>
-Airflow-orchestrated, Spark-processed batch ETL, with MinIO as S3-compatible staging so a run can be replayed without re-extracting, and BigQuery as the warehouse behind the dashboards.<br>
-<sub>Airflow, Spark, MinIO, BigQuery, Docker</sub>
+Airflow and Spark stage data in MinIO, so a run can be replayed without re-extracting, then load it into BigQuery for the dashboards.
 
 **[High-Performance DNS Server](https://github.com/mohamedmostafam0/DNS-server)**<br>
-An RFC-compliant authoritative DNS server written from scratch in Python, with Redis caching: protocol work from first principles, deliberately outside the data stack.<br>
-<sub>Python, Redis, Docker</sub>
+An RFC-compliant authoritative DNS server written from scratch in Python, with Redis caching.
 
 ## Certifications and education
 
