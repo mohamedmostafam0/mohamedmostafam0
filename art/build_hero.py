@@ -16,10 +16,10 @@ from scene import (DUSK, HOT, LAND_DOT, MOON, RIM, SODIUM, SPACE, TEXT, Globe,
                    cluster_dots, load_land, stars)
 from textpath import GlyphBook
 
-ALT = ("Mohamed Mostafa, DevOps Engineer at Velents AI. A night-side view of Earth from orbit: "
-       "city lights mark Frankfurt, where the platform ran on AWS; a dashed arc carries 100+ "
-       "services to Azure in Sweden, the prod and test clusters; and Riyadh is lit as the "
-       "in-Kingdom deployment on Alibaba Cloud. White pips mark Cairo and Dubai.")
+ALT = ("Mohamed Mostafa, DevOps Engineer at Velents AI. A map of Earth at night. The platform "
+       "used to run on AWS in Frankfurt, and a dashed line labelled 100+ services goes from there "
+       "to Azure in Sweden, where the prod and test clusters are. Riyadh is labelled Alibaba Cloud, "
+       "in-Kingdom deployment. White dots mark Cairo and Dubai.")
 
 TOTAL = 5.6  # seconds of the one-time story
 

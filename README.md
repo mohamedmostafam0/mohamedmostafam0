@@ -2,13 +2,13 @@
 <picture>
   <source media="(max-width: 600px)" srcset="assets/hero-mobile.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-  <img src="assets/hero-light.svg" width="100%" alt="Mohamed Mostafa, DevOps Engineer at Velents AI. Earth's night side seen from orbit, lit where the work is: Frankfurt, where the platform ran on AWS; a dashed arc carrying 100+ services to Azure in Sweden, home of the prod and test clusters; and Riyadh, the in-Kingdom deployment on Alibaba Cloud. White pips mark Cairo and Dubai.">
+  <img src="assets/hero-light.svg" width="100%" alt="Mohamed Mostafa, DevOps Engineer at Velents AI. A map of Earth at night. The platform used to run on AWS in Frankfurt, and a dashed line labelled 100+ services goes from there to Azure in Sweden, where the prod and test clusters are. Riyadh is labelled Alibaba Cloud, in-Kingdom deployment. White dots mark Cairo and Dubai.">
 </picture>
 </p>
 
-I build and run the platforms products ship on. At **Velents AI** that means Kubernetes, ArgoCD GitOps and Terraform across Azure and Alibaba Cloud, the real-time voice stack under an AI calling product, and an in-Kingdom deployment for Saudi data residency.
+I'm a DevOps engineer at Velents AI. I run our Kubernetes clusters on Azure and Alibaba Cloud with ArgoCD and Terraform. The work includes the real-time voice stack behind our AI calling product and a deployment in Riyadh for Saudi data residency.
 
-I came to it through data engineering and still build there: lakehouses, streaming pipelines, and Coldbase Labs, the data engineering studio I founded for e-commerce brands.
+I started out in data engineering and still build lakehouses and streaming pipelines. I also founded Coldbase Labs, a data engineering studio for e-commerce brands.
 
 Based in Cairo and Dubai. Open to UAE and remote roles.
 
@@ -22,49 +22,37 @@ Based in Cairo and Dubai. Open to UAE and remote roles.
 
 ## At Velents AI, since August 2026
 
-1. **Migration.** I led 100+ services from AWS to Azure, with minimal downtime.
-2. **Riyadh.** The same charts, with per-cloud values, stood up an in-Kingdom deployment on Alibaba Cloud.
-3. **Today.** 3 Kubernetes clusters on 2 clouds, Azure prod and test plus Alibaba Cloud in Riyadh, run from one Git repo with ArgoCD. Monthly cloud spend is down 55%, from $33K to $15K a month.
+I led the move of 100+ services from AWS to Azure with minimal downtime, and reused the same Helm charts, with per-cloud values, for an in-Kingdom deployment on Alibaba Cloud in Riyadh. The Azure prod and test clusters and the Riyadh cluster all deploy from one Git repo with ArgoCD. Cloud spend went from $33K to $15K a month (55% less).
 
-Along the way I also took on:
-
-- **Voice:** Asterisk, self-hosted LiveKit and TURN, SIP trunks and site-to-site IPsec VPNs, all on Kubernetes.
-- **Delivery:** scan gates, OIDC promotions with digest and provenance checks, Key Vault secrets, Entra ID workload identity.
-- **Observability and cost:** LGTM and ELK with 129 alert rules, OpenCost per workload, DR runbooks.
+I also took on the voice stack, delivery, monitoring and the DR runbooks. The voice stack runs Asterisk, self-hosted LiveKit and TURN on Kubernetes, with SIP trunks and site-to-site IPsec VPNs. Images pass a scan gate before they ship, OIDC promotions check their digest and provenance, secrets are in Key Vault, and workloads use Entra ID workload identity. Monitoring is LGTM and ELK with 129 alert rules, and OpenCost shows cost per workload.
 
 ## What I work with
 
-<p>
-<picture>
-  <source media="(max-width: 600px)" srcset="assets/paths-mobile.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/paths-dark.svg">
-  <img src="assets/paths-light.svg" width="100%" alt="Two paths I work on. How a change reaches production: build with Jenkins and GitHub Actions, verify with image scans and provenance, deliver with ArgoCD and Helm, run on AKS and ACK with Terraform, observed end to end with the LGTM stack and ELK. The data path, end to end: ingest with Kafka and Debezium CDC, process with Spark and dbt, store in Iceberg and BigQuery, serve with Trino and ClickHouse, orchestrated with Airflow and observed with Prometheus, Grafana and ELK.">
-</picture>
-</p>
+Languages: Python, SQL, Bash, Go, Java, C++, TypeScript<br>
+Cloud and platform: Kubernetes, ArgoCD, Terraform, Helm, Azure, AWS, Alibaba Cloud, GCP, Docker, Jenkins, GitHub Actions, Linux<br>
+Data and streaming: Spark, Kafka, Airflow, Iceberg, dbt, Flink, Debezium, Trino, ClickHouse, BigQuery<br>
+Storage: PostgreSQL, Redis, Elasticsearch, Cassandra, MongoDB, MinIO<br>
+Observability: Grafana LGTM, Prometheus, ELK<br>
+Voice: LiveKit, Asterisk
 
-**Languages:** Python, SQL, Bash, Go, Java, C++, TypeScript<br>
-**Cloud and platform:** Kubernetes, ArgoCD, Terraform, Helm, Azure, AWS, Alibaba Cloud, GCP, Docker, Jenkins, GitHub Actions, Linux<br>
-**Data and streaming:** Spark, Kafka, Airflow, Iceberg, dbt, Flink, Debezium, Trino, ClickHouse, BigQuery<br>
-**Storage, voice and observability:** PostgreSQL, Redis, Elasticsearch, Cassandra, MongoDB, MinIO, Grafana LGTM, Prometheus, ELK, LiveKit, Asterisk
+## Projects
 
-## Systems I've built end to end
-
-**[Modern Data Lakehouse Platform](https://github.com/mohamedmostafam0/Analytics-Data-Platform-with-a-Modern-Lakehouse-Architecture)**<br>
+[Data lakehouse](https://github.com/mohamedmostafam0/Analytics-Data-Platform-with-a-Modern-Lakehouse-Architecture)<br>
 Spark builds Bronze, Silver and Gold Iceberg tables from Kafka and Debezium CDC for Trino and Superset, while a live path streams the same CDC topic into ClickHouse.
 
-**[End-to-End Streaming Pipeline](https://github.com/mohamedmostafam0/End-to-end-DE-pipeline)**<br>
+[Streaming pipeline](https://github.com/mohamedmostafam0/End-to-end-DE-pipeline)<br>
 Airflow publishes records from a public API to Kafka, and Spark Structured Streaming writes them into Cassandra against an explicit schema.
 
-**[Distributed Web Crawling System on GCP](https://github.com/mohamedmostafam0/Distributed-Web-Crawling-and-Indexing-System-GCP)**<br>
+[Distributed web crawler on GCP](https://github.com/mohamedmostafam0/Distributed-Web-Crawling-and-Indexing-System-GCP)<br>
 Pub/Sub hands crawl tasks to up to 8 autoscaling crawler VMs, and indexers load the pages into Elasticsearch, all provisioned with Terraform.
 
-**[Serverless Image Processing on AWS](https://github.com/mohamedmostafam0/Serverless-Image-Processing-with-S3-and-Lambda)**<br>
-Pre-signed S3 uploads trigger a Lambda that resizes each image and records it in DynamoDB, defined end to end in AWS CDK.
+[Serverless image processing on AWS](https://github.com/mohamedmostafam0/Serverless-Image-Processing-with-S3-and-Lambda)<br>
+Pre-signed S3 uploads trigger a Lambda that resizes each image and records it in DynamoDB. The whole stack is written in AWS CDK.
 
-**[Batch ETL for Retail Analytics](https://github.com/mohamedmostafam0/Retail-Analytics-ETL)**<br>
+[Retail analytics ETL](https://github.com/mohamedmostafam0/Retail-Analytics-ETL)<br>
 Airflow and Spark stage data in MinIO, so a run can be replayed without re-extracting, then load it into BigQuery for the dashboards.
 
-**[High-Performance DNS Server](https://github.com/mohamedmostafam0/DNS-server)**<br>
+[DNS server](https://github.com/mohamedmostafam0/DNS-server)<br>
 An RFC-compliant authoritative DNS server written from scratch in Python, with Redis caching.
 
 ## Certifications and education
@@ -79,4 +67,4 @@ An RFC-compliant authoritative DNS server written from scratch in Python, with R
 
 ---
 
-Always happy to talk cloud platforms, data architecture, or a project you're trying to get off the ground. Write to [engmohamedmostafa.m@gmail.com](mailto:engmohamedmostafa.m@gmail.com).
+Email: [engmohamedmostafa.m@gmail.com](mailto:engmohamedmostafa.m@gmail.com)
