@@ -1,149 +1,84 @@
-<div align="center">
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/hero-mobile.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+  <img src="assets/hero-light.svg" width="100%" alt="Mohamed Mostafa, DevOps Engineer at Velents AI. Earth's night side seen from orbit, lit where the work is: Frankfurt, where the platform ran on AWS; a dashed arc carrying 100+ services to Azure in Sweden, home of the prod and test clusters; and Riyadh, the in-Kingdom deployment on Alibaba Cloud. White pips mark Cairo and Dubai.">
+</picture>
 
-# Mohamed Mostafa
+I build and run the platforms products ship on. At **Velents AI** that means Kubernetes, ArgoCD GitOps and Terraform across Azure and Alibaba Cloud, the real-time voice stack under an AI calling product, and an in-Kingdom deployment for Saudi data residency.
 
-### Data Engineer · Lakehouses · Real-Time Pipelines · Cloud Infrastructure
+I came to it through data engineering and still build there: lakehouses, streaming pipelines, batch ETL, and Coldbase Labs, the data engineering studio I founded for e-commerce brands.
+
+Based in Cairo and Dubai. Open to UAE and remote roles.
 
 <p>
-I build the data infrastructure that turns raw events into decisions people can trust —
-Medallion lakehouses, real-time Kafka &amp; CDC pipelines, and cloud-native ETL on AWS and GCP.
-I care most about the layer everyone relies on and nobody sees: pipelines that are
-<b>reliable, observable, and easy for the next engineer to reason about</b>.
+<a href="https://mohamedmostafa-dev.vercel.app"><img src="assets/chip-portfolio.svg" height="40" alt="Portfolio"></a>
+<a href="https://linkedin.com/in/mohamed-mostafam"><img src="assets/chip-linkedin.svg" height="40" alt="LinkedIn"></a>
+<a href="mailto:engmohamedmostafa.m@gmail.com"><img src="assets/chip-email.svg" height="40" alt="Email"></a>
+<a href="https://mohamedmostafa-dev.vercel.app/src/assets/resume/Mohamed-Mostafa-DevOps-Resume.pdf"><img src="assets/chip-resume-devops.svg" height="40" alt="DevOps résumé (PDF)"></a>
+<a href="https://mohamedmostafa-dev.vercel.app/src/assets/resume/Mohamed-Mostafa-Data-Engineer-Resume.pdf"><img src="assets/chip-resume-data.svg" height="40" alt="Data engineering résumé (PDF)"></a>
 </p>
 
-<p>
-🎓 Computer Engineering — dual degree, Ain Shams University × University of East London (graduated 2026)<br/>
-🛠️ Currently building <b><a href="https://mohamedmostafa-dev.vercel.app">Coldbase Labs</a></b>, automated data pipelines for e-commerce brands<br/>
-<b>Open to roles in the UAE and Cairo</b>
-</p>
+## At Velents AI, since August 2026
 
-<a href="https://linkedin.com/in/mohamed-mostafam">
-  <img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" />
-</a>
-<a href="mailto:engmohamedmostafa.m@gmail.com">
-  <img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" />
-</a>
-<a href="https://mohamedmostafa-dev.vercel.app">
-  <img src="https://img.shields.io/badge/Portfolio-0f172a?style=for-the-badge&logo=vercel&logoColor=white" />
-</a>
-<a href="https://mohamedmostafa-dev.vercel.app/src/assets/resume/Mohamed-Mostafa-Data-Engineer-Resume.pdf">
-  <img src="https://img.shields.io/badge/Résumé-4A90D9?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" />
-</a>
+1. **Month one.** Rightsizing cut monthly cloud spend 36%, from $33K to $21K, and OpenCost now tracks cost per workload.
+2. **Migration.** I led 100+ services from AWS to Azure in Sweden, with minimal downtime.
+3. **Riyadh.** The same Helm charts with per-cloud values became a reusable deployment stamp, and it stood up an in-Kingdom deployment on Alibaba Cloud.
+4. **Today.** 3 Kubernetes clusters on 2 clouds, Azure prod and test plus Alibaba Cloud in Riyadh, all reconciled from one Git repo by ArgoCD.
 
-</div>
+Day to day I also run:
 
-<br/>
+- **Voice:** real-time voice infrastructure on Kubernetes, with Asterisk, self-hosted LiveKit and TURN, SIP trunks and site-to-site IPsec VPNs.
+- **Delivery:** CI/CD behind vulnerability-scan gates, OIDC promotions that check digest and provenance, Key Vault secrets, and Entra ID workload identity and SSO.
+- **Observability:** the LGTM stack and ELK, with 129 alert rules and DR runbooks.
 
----
+## What I work with
 
-## 🚀 Featured Projects
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/paths-mobile.svg">
+  <img src="assets/paths.svg" width="100%" alt="Two paths I work on. How a change reaches production: build with Jenkins and GitHub Actions, verify with image scans and provenance, deliver with ArgoCD and Helm, run on AKS and ACK with Terraform, observed end to end with the LGTM stack and ELK. The data path, end to end: ingest with Kafka and Debezium CDC, process with Spark and dbt, store in Iceberg and BigQuery, serve with Trino and ClickHouse, orchestrated with Airflow and observed with Prometheus, Grafana and ELK.">
+</picture>
 
-<table>
-  <tr>
-    <td valign="top" width="50%">
-      <h3>🏔️ <a href="https://github.com/mohamedmostafam0/Analytics-Data-Platform-with-a-Modern-Lakehouse-Architecture">Modern Data Lakehouse Platform</a></h3>
-      <p>A production-style lakehouse on a Medallion architecture (Bronze → Silver → Gold) with Apache Spark and Iceberg — ACID guarantees, schema evolution, and time-travel queries. CDC events stream through Kafka + Debezium; Trino and ClickHouse power analytics; Superset and Streamlit handle BI. One <code>docker compose up</code> brings the whole stack to life.</p>
-      <p><b>Spark · Kafka · Iceberg · Airflow · Trino · ClickHouse · MinIO · Debezium</b></p>
-    </td>
-    <td valign="top" width="50%">
-      <h3>🔁 <a href="https://github.com/mohamedmostafam0/End-to-end-DE-pipeline">End-to-End Real-Time Pipeline</a></h3>
-      <p>A high-throughput streaming pipeline where a Kafka ingestion layer decouples sources from processing, distributed Spark jobs transform data in flight, and a dual-sink design writes to PostgreSQL and Cassandra for different access patterns — orchestrated by Airflow with retries and alerting throughout.</p>
-      <p><b>Kafka · Spark · Airflow · PostgreSQL · Cassandra</b></p>
-    </td>
-  </tr>
-  <tr>
-    <td valign="top" width="50%">
-      <h3>🌐 <a href="https://github.com/mohamedmostafam0/Distributed-Web-Crawling-and-Indexing-System-GCP">Distributed Web Crawler — GCP</a></h3>
-      <p>A master–crawler–indexer system that auto-scales across GCP Managed Instance Groups. Pub/Sub distributes work, Elasticsearch indexes crawled content, and a live Flask + WebSockets dashboard tracks throughput and queue depth in real time. Infrastructure provisioned with Terraform.</p>
-      <p><b>Python · GCP · Pub/Sub · Elasticsearch · Terraform</b></p>
-    </td>
-    <td valign="top" width="50%">
-      <h3>📦 <a href="https://github.com/mohamedmostafam0/Retail-Analytics-ETL">Batch ETL — User Analytics</a></h3>
-      <p>A containerized batch ETL pipeline for retail analytics: Airflow DAGs orchestrate multi-stage workflows, Spark handles transformations, MinIO stands in as S3-compatible staging, and BigQuery serves as the warehouse — a faithful local mirror of a production cloud architecture.</p>
-      <p><b>Airflow · Spark · MinIO · BigQuery · Docker</b></p>
-    </td>
-  </tr>
-</table>
+**Languages:** Python, SQL, Bash, Go, Java, C++, TypeScript<br>
+**Cloud and platform:** Kubernetes, ArgoCD, Terraform, Helm, Azure, AWS, Alibaba Cloud, GCP, Docker, Jenkins, GitHub Actions, Linux<br>
+**Data and streaming:** Spark, Kafka, Airflow, Iceberg, dbt, Flink, Debezium, Trino, ClickHouse, BigQuery<br>
+**Storage, voice and observability:** PostgreSQL, Redis, Elasticsearch, Cassandra, MongoDB, MinIO, Grafana LGTM, Prometheus, ELK, LiveKit, Asterisk
 
----
+## Systems I've built end to end
 
-## 🛠️ Tech Stack
+**[Modern Data Lakehouse Platform](https://github.com/mohamedmostafam0/Analytics-Data-Platform-with-a-Modern-Lakehouse-Architecture)**<br>
+Bronze, Silver and Gold Iceberg tables built with Spark from Kafka and Debezium CDC, with ACID guarantees, schema evolution and time travel. Trino and Superset query the history, while a live path streams the CDC topic straight into ClickHouse.<br>
+<sub>Spark, Iceberg, Kafka, Airflow, Trino, ClickHouse, MinIO</sub>
 
-<div align="center">
+**[End-to-End Streaming Pipeline](https://github.com/mohamedmostafam0/End-to-end-DE-pipeline)**<br>
+An Airflow DAG publishes records from a public API to Kafka, and Spark Structured Streaming applies an explicit schema and writes them into Cassandra. Kafka is the seam, so either side can stop, restart or scale on its own.<br>
+<sub>Kafka, Spark, Airflow, Cassandra, Docker</sub>
 
-**Languages & Query**
+**[Distributed Web Crawling System on GCP](https://github.com/mohamedmostafam0/Distributed-Web-Crawling-and-Indexing-System-GCP)**<br>
+A master splits crawl jobs into Pub/Sub tasks, crawler VMs fetch pages into Cloud Storage, and indexers load them into Elasticsearch. Crawlers autoscale to 8 VMs, and Terraform provisions the stack with Cloud Monitoring alerts.<br>
+<sub>GCP, Python, Terraform, Docker, Elasticsearch</sub>
 
-<img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" />
-<img src="https://img.shields.io/badge/SQL-025E8C?style=for-the-badge&logo=postgresql&logoColor=white" />
-<img src="https://img.shields.io/badge/Bash-4EAA25?style=for-the-badge&logo=gnubash&logoColor=white" />
-<img src="https://img.shields.io/badge/Java-007396?style=for-the-badge&logo=openjdk&logoColor=white" />
+**[Serverless Image Processing on AWS](https://github.com/mohamedmostafam0/Serverless-Image-Processing-with-S3-and-Lambda)**<br>
+Browsers upload straight to S3 through pre-signed URLs, and an S3 event triggers a Lambda that resizes the image and records it in DynamoDB. All of it is defined in AWS CDK.<br>
+<sub>AWS Lambda, S3, API Gateway, DynamoDB, CDK</sub>
 
-**Big Data & Streaming**
+**[Batch ETL for Retail Analytics](https://github.com/mohamedmostafam0/Retail-Analytics-ETL)**<br>
+Airflow-orchestrated, Spark-processed batch ETL, with MinIO as S3-compatible staging so a run can be replayed without re-extracting, and BigQuery as the warehouse behind the dashboards.<br>
+<sub>Airflow, Spark, MinIO, BigQuery, Docker</sub>
 
-<img src="https://img.shields.io/badge/Apache%20Spark-E25A1C?style=for-the-badge&logo=apachespark&logoColor=white" />
-<img src="https://img.shields.io/badge/Apache%20Kafka-231F20?style=for-the-badge&logo=apachekafka&logoColor=white" />
-<img src="https://img.shields.io/badge/Apache%20Flink-E6526F?style=for-the-badge&logo=apacheflink&logoColor=white" />
-<img src="https://img.shields.io/badge/Apache%20Iceberg-1E2A47?style=for-the-badge&logo=apacheiceberg&logoColor=white" />
-<img src="https://img.shields.io/badge/dbt-FF694B?style=for-the-badge&logo=dbt&logoColor=white" />
-<img src="https://img.shields.io/badge/Trino-DD00A1?style=for-the-badge&logo=trino&logoColor=white" />
-<img src="https://img.shields.io/badge/ClickHouse-2B2B2B?style=for-the-badge&logo=clickhouse&logoColor=FFCC01" />
-<img src="https://img.shields.io/badge/BigQuery-669DF6?style=for-the-badge&logo=googlebigquery&logoColor=white" />
+**[High-Performance DNS Server](https://github.com/mohamedmostafam0/DNS-server)**<br>
+An RFC-compliant authoritative DNS server written from scratch in Python, with Redis caching: protocol work from first principles, deliberately outside the data stack.<br>
+<sub>Python, Redis, Docker</sub>
 
-**Orchestration & Storage**
+## Certifications and education
 
-<img src="https://img.shields.io/badge/Apache%20Airflow-017CEE?style=for-the-badge&logo=apacheairflow&logoColor=white" />
-<img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" />
-<img src="https://img.shields.io/badge/Cassandra-1287B1?style=for-the-badge&logo=apachecassandra&logoColor=white" />
-<img src="https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white" />
-<img src="https://img.shields.io/badge/Redis-FF4438?style=for-the-badge&logo=redis&logoColor=white" />
-<img src="https://img.shields.io/badge/Elasticsearch-005571?style=for-the-badge&logo=elasticsearch&logoColor=white" />
-<img src="https://img.shields.io/badge/MinIO-C72E49?style=for-the-badge&logo=minio&logoColor=white" />
-
-**Cloud & DevOps**
-
-<img src="https://img.shields.io/badge/AWS-232F3E?style=for-the-badge&logo=amazonwebservices&logoColor=white" />
-<img src="https://img.shields.io/badge/Google%20Cloud-4285F4?style=for-the-badge&logo=googlecloud&logoColor=white" />
-<img src="https://img.shields.io/badge/Terraform-7B42BC?style=for-the-badge&logo=terraform&logoColor=white" />
-<img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" />
-<img src="https://img.shields.io/badge/Linux-292929?style=for-the-badge&logo=linux&logoColor=FCC624" />
-<img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" />
-
-</div>
+- [AWS Certified Solutions Architect, Associate](https://www.credly.com/badges/3cb08b1f-d573-4841-8b09-df5e75cb2656/public_url), Jan 2026
+- [Microsoft Certified: Fabric Data Engineer Associate (DP-700)](https://learn.microsoft.com/en-us/users/mohamedmostafa-3356/credentials/e61d62b93a798288), Oct 2026
+- [Astronomer Certification: Apache Airflow 3](https://www.credly.com/badges/55846100-a491-47b6-93b7-6a4957c11963), Sep 2025
+- [IBM Data Engineering Professional Certificate](https://www.coursera.org/account/accomplishments/professional-cert/95ZMP4FFU2EF) and [NoSQL, Big Data and Spark Foundations](https://www.coursera.org/account/accomplishments/specialization/KDGTU9PEH7AQ)
+- [Google Cloud skill badges](https://www.cloudskillsboost.google/public_profiles/7d103d97-4e34-49fd-93fb-f7b7d06ae63e)
+- Studying for AWS Certified Solutions Architect, Professional, target Feb 2027
+- B.Eng. Computer Engineering and Software Systems, Ain Shams University and University of East London, dual degree, June 2026
 
 ---
 
-## 🏅 Certifications
-
-<div align="center">
-
-| | Certification | Issuer | Date |
-|:---:|---|---|:---:|
-| ✅ | [**AWS Certified Solutions Architect — Associate**](https://www.credly.com/badges/3cb08b1f-d573-4841-8b09-df5e75cb2656/public_url) | Amazon Web Services | 2026 |
-| ✅ | [**Astronomer Certification — Apache Airflow 3 Fundamentals**](https://www.credly.com/badges/55846100-a491-47b6-93b7-6a4957c11963) | Astronomer | 2025 |
-| ✅ | [**IBM Data Engineer Professional Certificate**](https://www.coursera.org/account/accomplishments/professional-cert/95ZMP4FFU2EF) | IBM | 2024 |
-| ✅ | [**NoSQL, Big Data & Spark Foundations**](https://www.coursera.org/account/accomplishments/specialization/KDGTU9PEH7AQ) | IBM | 2024 |
-| ✅ | [**Google Cloud Skill Badges**](https://www.cloudskillsboost.google/public_profiles/7d103d97-4e34-49fd-93fb-f7b7d06ae63e) | Google Cloud | 2024 |
-| ⏳ | **AWS Certified Data Engineer — Associate** *(in progress)* | Amazon Web Services | 2026 |
-
-</div>
-
----
-
-## 📊 GitHub Stats
-
-<div align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=mohamedmostafam0&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=4A90D9&icon_color=4A90D9&text_color=94a3b8" height="160" />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=mohamedmostafam0&layout=compact&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=4A90D9&text_color=94a3b8&hide=jupyter%20notebook,html,css" height="160" />
-</div>
-
----
-
-<div align="center">
-
-### Building data platforms — or getting your data ready for the AI work everyone's racing toward? Let's talk.
-
-<a href="https://linkedin.com/in/mohamed-mostafam">
-  <img src="https://img.shields.io/badge/Let's%20connect%20on%20LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" />
-</a>
-
-</div>
+Always happy to talk cloud platforms, data architecture, or a project you're trying to get off the ground. Write to [engmohamedmostafa.m@gmail.com](mailto:engmohamedmostafa.m@gmail.com).
