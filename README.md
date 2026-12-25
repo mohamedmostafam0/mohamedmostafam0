@@ -10,7 +10,7 @@ I'm a DevOps engineer at Velents AI. I run our Kubernetes clusters on Azure and 
 
 I started out in data engineering and still build lakehouses and streaming pipelines. I also founded Coldbase Labs, a data engineering studio for e-commerce brands.
 
-Based in Cairo and Dubai. Open to UAE and remote roles.
+Cairo and Dubai. Open to roles in the UAE, Egypt or remote.
 
 <p>
 <a href="https://mohamedmostafa-dev.vercel.app"><img src="assets/chip-portfolio.svg" height="40" alt="Portfolio"></a>
